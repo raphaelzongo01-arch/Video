@@ -116,6 +116,8 @@ def draw_text(c, t, x, y, size, tf=None, a=1.0, rgb=WHITE, align="center", spaci
     if a <= 0.01:
         return
     t = tr(t)
+    if tf is TF_ITAL:
+        t = t.replace("\u202f", " ")   # la police italique n'a pas l'espace fine
     f = F(tf, size)
     w = text_w(t, tf, size, spacing)
     x0 = x - w / 2 if align == "center" else (x - w if align == "right" else x)
@@ -651,7 +653,7 @@ _G = {}
 def _init(video_module_name):
     import importlib
     mod = importlib.import_module(video_module_name)
-    scenes, total = build(mod.SCENES, mod.CACHE, mod.SPEED, getattr(mod, "VOICE", "miro"))
+    scenes, total = build(mod.SCENES, mod.CACHE, mod.SPEED, getattr(mod, "VOICE", "miro"), gap=getattr(mod, "GAP", 0.14), scene_gap=getattr(mod, "SCENE_GAP", 0.38))
     _G.update(scenes=scenes, total=total, bg=Background(mod.SEED),
               surface=skia.Surface(W, H))
 
@@ -712,7 +714,7 @@ def render_frame(fi):
 def render_video(video_module_name, out_path, music_fn):
     import importlib
     mod = importlib.import_module(video_module_name)
-    scenes, total = build(mod.SCENES, mod.CACHE, mod.SPEED, getattr(mod, "VOICE", "miro"))
+    scenes, total = build(mod.SCENES, mod.CACHE, mod.SPEED, getattr(mod, "VOICE", "miro"), gap=getattr(mod, "GAP", 0.14), scene_gap=getattr(mod, "SCENE_GAP", 0.38))
     print(f"durée : {total:.1f}s")
     # audio
     n = int(total * SR)
