@@ -5,22 +5,22 @@ Travailler moins, est-ce vivre mieux ?
 
 ## 1. Une situation concrète
 
-Imagine. Demain, tu travailles deux heures de moins.
+Imagine. Demain matin, ton réveil sonne… et tu apprends que tu travailles deux heures de moins.
 
-Tu peux dormir davantage, voir tes amis, ou pratiquer ton sport.
+Deux heures rien qu'à toi. Tu pourrais dormir davantage, retrouver tes amis, ou pratiquer ton sport.
 
-Ça ressemble à une vie meilleure !
+Franchement, ça ressemble à une vie meilleure, non ?
 
-Mais si tu gagnes moins d'argent ? Et si ton travail est une activité que tu adores ?
+Mais attends. Et si tu gagnais moins d'argent ? Et si ton travail était justement une activité que tu adores ?
 
-Finalement, travailler moins suffit-il vraiment pour vivre mieux ?
+Alors, au fond, travailler moins suffit-il vraiment pour vivre mieux ?
 
-Ce chapitre met en relation deux notions : le **travail**, et le **bonheur**.
+Pour répondre, ce chapitre fait se rencontrer deux notions : le **travail**, et le **bonheur**.
 
 
 ## 2. Les mots avant les théories
 
-Avant les théories, commençons par bien comprendre les mots.
+Mais avant de partir à la rencontre des philosophes, il nous faut quelques mots pour le voyage.
 
 Le **travail**, c'est l'activité par laquelle l'être humain transforme son environnement. Il peut être physique ou intellectuel, rémunéré ou non. Donc quand tu révises, toi aussi, tu travailles.
 
@@ -37,26 +37,26 @@ Enfin, le **loisir**, c'est le temps libéré des tâches nécessaires. Attentio
 Retiens bien cette idée. Une activité peut être **pénible** sur le moment, et pourtant contribuer à notre **bonheur**. Par exemple, réviser demande un effort. Mais comprendre et progresser peut te rendre fier.
 
 
-## 3. Première idée : le travail peut être une peine
+## 3. Première étape : le travail peut être une peine
 
-Première idée : le travail peut être une **peine**.
+Première étape de notre voyage : le travail peut être une **peine**.
 
 Si le travail fatigue et contraint, travailler moins semble permettre de vivre mieux : moins de fatigue, moins de contraintes, et plus de temps pour des activités choisies.
 
-Cette idée est très ancienne. Dans la **Genèse**, un récit de la Bible, le travail est associé à une peine, nécessaire pour subsister.
+Cette idée vient de très loin. Dans la **Genèse**, un récit de la Bible, le travail est associé à une peine, nécessaire pour subsister.
 
-Passons à **Aristote**. Dans la perspective que nous étudions, on travaille pour obtenir du **loisir**. Le travail est un **moyen**. Le loisir est une **fin**.
+Il y a plus de deux mille ans, en Grèce, **Aristote** réfléchit à cette question. Dans la perspective que nous étudions, on travaille pour obtenir du **loisir**. Le travail est un **moyen**. Le loisir est une **fin**.
 
 Attention au piège. Ici, le loisir ne désigne pas uniquement les divertissements. C'est aussi le temps consacré à la pensée et à la culture.
 
 Prenons un exemple. Une personne épuisée par son travail peut mieux vivre en disposant de davantage de repos. Dans ce cas, travailler moins, c'est bien vivre mieux.
 
 
-## 4. Deuxième idée : une contrainte peut être bénéfique
+## 4. Deuxième étape : une contrainte peut être bénéfique
 
-Mais est-ce toujours vrai ? Deuxième idée : une contrainte peut être **bénéfique**.
+Mais l'histoire ne s'arrête pas là. Deuxième étape : une contrainte peut être **bénéfique**.
 
-Pour le philosophe **Kant**, selon l'idée du cours, travailler apprend à se **discipliner**, à poursuivre un **but**, et à apprécier le **repos** après l'effort.
+Au XVIIIe siècle, en Prusse, le philosophe **Kant** défend, selon l'idée du cours, que travailler apprend à se **discipliner**, à poursuivre un **but**, et à apprécier le **repos** après l'effort.
 
 Prenons un exemple. Lors d'un entraînement sportif, tu peux être fatigué et préférer arrêter. Pourtant, progresser et réussir un geste difficile peut t'apporter une satisfaction durable.
 
@@ -65,11 +65,11 @@ Le bonheur ne se réduit donc pas au **plaisir** immédiat.
 Il y a aussi un argument très concret. Le travail apporte des **ressources**, pour vivre et réaliser des projets. Travailler moins peut parfois réduire les revenus. Mais ce n'est pas automatique : cela dépend des conditions de rémunération.
 
 
-## 5. Troisième idée : le travail peut être une joie
+## 5. Troisième étape : le travail peut être une joie
 
-Troisième idée : le travail peut être une **joie**.
+Troisième étape : le travail peut être une **joie**.
 
-Pour **Nietzsche**, certaines personnes ne travaillent pas seulement pour le salaire. Elles aiment l'activité elle-même, surtout quand elle est **créatrice**.
+Au XIXe siècle, **Nietzsche** fait une remarque étonnante : certaines personnes ne travaillent pas seulement pour le salaire. Elles aiment l'activité elle-même, surtout quand elle est **créatrice**.
 
 Par exemple, un artiste peut consacrer beaucoup d'efforts à son œuvre, parce qu'il aime créer. Un travail difficile n'est donc pas forcément un travail détesté.
 
@@ -80,7 +80,7 @@ Attention, nuance : tout le monde ne peut pas choisir une activité passionnante
 
 ## 6. Marx : comprendre l'aliénation
 
-Et c'est précisément ce qu'analyse **Marx**.
+À la même époque, **Marx** observe le monde des usines… et il porte sur le travail un regard critique.
 
 Imagine. Tu fabriques quelque chose, mais tu ne décides pas de la manière de le produire. Et le résultat ne t'appartient pas. Ton travail peut finir par te sembler **extérieur** à toi.
 
@@ -90,12 +90,12 @@ Attention : c'est la critique que fait Marx du travail **aliéné**. Cela ne veu
 
 Pour bien comprendre, pense à la **division du travail**, et au **taylorisme**. Les tâches sont réparties, fragmentées, parfois répétitives. On cherche l'efficacité. Mais on risque de perdre son autonomie, et le sens de ce qu'on fait.
 
-Le cours raconte l'histoire d'un artisan. Pour fabriquer plusieurs sièges identiques, il demande proportionnellement plus cher. Pourquoi ? Parce que la répétition lui retire du plaisir. L'argent n'est donc pas la seule chose qui compte dans le travail.
+Le cours raconte une petite histoire, celle d'un artisan. Pour fabriquer plusieurs sièges identiques, il demande proportionnellement plus cher. Pourquoi ? Parce que la répétition lui retire du plaisir. L'argent n'est donc pas la seule chose qui compte dans le travail.
 
 
 ## 7. Récapitulatif
 
-Récapitulons.
+Notre voyage touche à sa fin. Récapitulons.
 
 **Aristote** : on travaille pour accéder au loisir. **Kant** : l'effort peut former, et permettre l'accomplissement. **Nietzsche** : une activité créatrice peut procurer de la joie. **Marx** : certaines conditions de travail entraînent une dépossession.
 
@@ -116,4 +116,4 @@ Question trois. Pourquoi travailler moins ne garantit-il pas de vivre mieux ?
 
 Parce que le travail peut aussi apporter des ressources, de la satisfaction, et de la joie. Sa qualité et son organisation comptent, pas seulement sa quantité.
 
-Bonne révision !
+Et maintenant, à toi de jouer. Bonne révision !

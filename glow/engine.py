@@ -587,7 +587,8 @@ def build_el(scenes, cache_dir, voice, lead=0.6, tail=2.2):
                 env[b_:b_ + r] = np.maximum(env[b_:b_ + r], np.linspace(1.26, 1, len(env[b_:b_ + r])))
         audio = audio * env
         audio = audio / max(1.0, np.abs(audio).max() / 0.95)
-        audio, sh = _compress_silences(audio, chars)
+        pp, po = getattr(V, "EL_PAUSE", (0.22, 0.1))
+        audio, sh = _compress_silences(audio, chars, punct_target=pp, other_target=po)
         a0, a1 = _trim_bounds(audio)
         audio = audio[a0:a1]
         base = t - a0 / SR

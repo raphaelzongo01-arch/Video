@@ -7,10 +7,16 @@ from engine import *
 from extras import *
 
 engine.LANG = "fr"
+import voice as _V
+_V.EL_TAG = "[storytelling] [warm]"   # ton de conteuse
+_V.EL_MODEL = "eleven_v3"
+_V.EL_TEMPO = 1.0                    # pas d'accélération : débit de conteuse
+_V.EL_PAUSE = (0.36, 0.16)            # respirations naturelles
+engine.PAUSE_SCENE = 0.5
 SEED = 7
-SPEED = 0.9            # débit calme
-VOICE = "siwis"
-CACHE = os.path.join(ROOT, "out", "tts_philo")
+SPEED = 1.0
+VOICE = "el_jessica"
+CACHE = os.path.join(ROOT, "out", "tts_philo_el")
 MUSIC = {}
 GAP = 0.32             # pause entre deux phrases
 SCENE_GAP = 0.75       # pause entre deux scènes
@@ -425,7 +431,7 @@ def s_genese(c, T):
 
 
 def s_aristote(c, T):
-    philo(c, "Aristote", 420, 560, T.pc(0, 0.5), eback(T.pc(0, 0.5)))
+    philo(c, "Aristote", 420, 560, T.pc(0, 0.5), eback(T.pc(0, 0.5)), sub="IVe SIÈCLE AV. J.-C.")
     k = T.pc(2, 0.5, f=eback)
     if k > 0:
         pop(c, 900, 600, k); boxed(c, "TRAVAIL", 900, 600, k, 26, 6, 30); c.restore()
@@ -474,7 +480,7 @@ def s_sec2(c, T):
 
 
 def s_kant(c, T):
-    philo(c, "Kant", 420, 560, T.pc(0, 0.5), eback(T.pc(0, 0.5)))
+    philo(c, "Kant", 420, 560, T.pc(0, 0.5), eback(T.pc(0, 0.5)), sub="XVIIIe SIÈCLE")
     items = [("SE DISCIPLINER", 1), ("POURSUIVRE UN BUT", 2), ("APPRÉCIER LE REPOS APRÈS L'EFFORT", 3)]
     for i, (lab, ch) in enumerate(items):
         k = T.pc(ch, 0.5, f=eback)
@@ -540,7 +546,7 @@ def s_sec3(c, T):
 
 
 def s_nietzsche(c, T):
-    philo(c, "Nietzsche", 420, 560, T.pc(0, 0.5), eback(T.pc(0, 0.5)))
+    philo(c, "Nietzsche", 420, 560, T.pc(0, 0.5), eback(T.pc(0, 0.5)), sub="XIXe SIÈCLE")
     k = T.pc(1, 0.5)
     coin(c, 900, 520, k * (1 - 0.6 * T.pc(2, 0.6)), 1.0)
     tag(c, "PAS SEULEMENT LE SALAIRE", 900, 620, k * 0.8, 15, 4)
@@ -597,7 +603,7 @@ def s_nuance1(c, T):
 
 # ------------------------------------------------------------------ 6 — Marx et l'aliénation
 def s_marx(c, T):
-    philo(c, "Marx", 960, 560, T.pc(0, 0.5), eback(T.pc(0, 0.5)), sub="CRITIQUE DU TRAVAIL ALIÉNÉ")
+    philo(c, "Marx", 960, 560, T.pc(0, 0.5), eback(T.pc(0, 0.5)), sub="XIXe SIÈCLE · CRITIQUE DU TRAVAIL ALIÉNÉ")
 
 
 def s_fabrique(c, T):
@@ -792,16 +798,16 @@ Z = 1.0
 SCENES = [
     dict(say=["Travailler moins, est-ce vivre mieux ?"], draw=s_title, zoom=Z),
     # 1. situation concrète
-    dict(say=["Imagine.", "Demain, tu travailles deux heures de moins."], draw=s_imagine, zoom=Z),
-    dict(say=["Tu peux dormir davantage,", "voir tes amis,", "ou pratiquer ton sport."], draw=s_free, zoom=Z),
-    dict(say=["Ça ressemble à une vie meilleure !"], draw=s_better, zoom=Z),
-    dict(say=["Mais si tu gagnes moins d'argent ?", "Et si ton travail est une activité que tu adores ?"],
+    dict(say=["Imagine.", "Demain matin, ton réveil sonne… et tu apprends que tu travailles deux heures de moins."], draw=s_imagine, zoom=Z),
+    dict(say=["Deux heures rien qu'à toi. Tu pourrais dormir davantage,", "retrouver tes amis,", "ou pratiquer ton sport."], draw=s_free, zoom=Z),
+    dict(say=["Franchement, ça ressemble à une vie meilleure, non ?"], draw=s_better, zoom=Z),
+    dict(say=["Mais attends. Et si tu gagnais moins d'argent ?", "Et si ton travail était justement une activité que tu adores ?"],
          draw=s_doubt, zoom=Z),
-    dict(say=["Finalement,", "travailler moins suffit-il vraiment pour vivre mieux ?"], draw=s_question, zoom=Z),
-    dict(say=["Ce chapitre met en relation deux notions :", "le *travail*,", "et le *bonheur*."],
+    dict(say=["Alors, au fond,", "travailler moins suffit-il vraiment pour vivre mieux ?"], draw=s_question, zoom=Z),
+    dict(say=["Pour répondre, ce chapitre fait se rencontrer deux notions :", "le *travail*,", "et le *bonheur*."],
          draw=s_notions, zoom=Z),
     # 2. les mots
-    dict(say=["Avant les théories,", "commençons par bien comprendre les mots."], draw=s_words, zoom=Z),
+    dict(say=["Mais avant de partir à la rencontre des philosophes,", "il nous faut quelques mots pour le voyage."], draw=s_words, zoom=Z),
     dict(say=["Le *travail*, c'est l'activité", "par laquelle l'être humain transforme son environnement.",
               "Il peut être physique ou intellectuel,", "rémunéré ou non.",
               "Donc quand tu révises,", "toi aussi, tu travailles."], draw=s_travail, zoom=Z),
@@ -824,13 +830,13 @@ SCENES = [
               "et pourtant contribuer à notre *bonheur*.", "Par exemple, réviser demande un effort.",
               "Mais comprendre et progresser", "peut te rendre fier."], draw=s_distinction, zoom=Z),
     # 3. première idée
-    dict(say=["Première idée :", "le travail peut être une *peine*."], draw=s_sec1, zoom=Z),
+    dict(say=["Première étape de notre voyage :", "le travail peut être une *peine*."], draw=s_sec1, zoom=Z),
     dict(say=["Si le travail fatigue et contraint,", "travailler moins semble permettre de vivre mieux :",
               "moins de fatigue,", "moins de contraintes,", "et plus de temps pour des activités choisies."],
          draw=s_moins, zoom=Z),
-    dict(say=["Cette idée est très ancienne.", "Dans la *Genèse*, un récit de la Bible,",
+    dict(say=["Cette idée vient de très loin.", ("Dans la *Genèse*, un récit de la Bible,", "Dans le livre de la Genèse, un récit de la Bible,"),
               "le travail est associé à une peine,", "nécessaire pour subsister."], draw=s_genese, zoom=Z),
-    dict(say=["Passons à *Aristote*.", "Dans la perspective que nous étudions,",
+    dict(say=["Il y a plus de deux mille ans, en Grèce, *Aristote* réfléchit à cette question.", "Dans la perspective que nous étudions,",
               "on travaille pour obtenir du *loisir*.", "Le travail est un *moyen*.", "Le loisir est une *fin*."],
          draw=s_aristote, zoom=Z),
     dict(say=["Attention au piège.", "Ici, le loisir ne désigne pas uniquement les divertissements.",
@@ -839,9 +845,9 @@ SCENES = [
               "peut mieux vivre en disposant de davantage de repos.",
               "Dans ce cas, travailler moins, c'est bien vivre mieux."], draw=s_epuise, zoom=Z),
     # 4. deuxième idée
-    dict(say=["Mais est-ce toujours vrai ?", "Deuxième idée :", "une contrainte peut être *bénéfique*."],
+    dict(say=["Mais l'histoire ne s'arrête pas là.", "Deuxième étape :", "une contrainte peut être *bénéfique*."],
          draw=s_sec2, zoom=Z),
-    dict(say=[("Pour le philosophe *Kant*, selon l'idée du cours,", "Pour le philosophe Kante, selon l'idée du cours,"), "travailler apprend à se *discipliner*,",
+    dict(say=[("Au XVIIIe siècle, en Prusse, le philosophe *Kant* défend, selon l'idée du cours,", "Au dix-huitième siècle, en Prusse, le philosophe Kant défend, selon l'idée du cours,"), "que travailler apprend à se *discipliner*,",
               "à poursuivre un *but*,", "et à apprécier le *repos* après l'effort."], draw=s_kant, zoom=Z),
     dict(say=["Prenons un exemple.", "Lors d'un entraînement sportif,", "tu peux être fatigué et préférer arrêter.",
               "Pourtant, progresser et réussir un geste difficile",
@@ -852,8 +858,8 @@ SCENES = [
               "Mais ce n'est pas automatique :", "cela dépend des conditions de rémunération."],
          draw=s_ressources, zoom=Z),
     # 5. troisième idée
-    dict(say=["Troisième idée :", "le travail peut être une *joie*."], draw=s_sec3, zoom=Z),
-    dict(say=[("Pour *Nietzsche*,", "Pour Nitché,"),
+    dict(say=["Troisième étape :", "le travail peut être une *joie*."], draw=s_sec3, zoom=Z),
+    dict(say=[("Au XIXe siècle, *Nietzsche* fait une remarque étonnante :", "Au dix-neuvième siècle, Nitché fait une remarque étonnante :"),
               "certaines personnes ne travaillent pas seulement pour le salaire.",
               "Elles aiment l'activité elle-même,", "surtout quand elle est *créatrice*."],
          draw=s_nietzsche, zoom=Z),
@@ -864,7 +870,7 @@ SCENES = [
     dict(say=["Attention, nuance :", "tout le monde ne peut pas choisir une activité passionnante.",
               "L'*organisation* du travail compte aussi."], draw=s_nuance1, zoom=Z),
     # 6. Marx
-    dict(say=["Et c'est précisément ce qu'analyse *Marx*."], draw=s_marx, zoom=Z),
+    dict(say=["À la même époque, *Marx* observe le monde des usines… et il porte sur le travail un regard critique."], draw=s_marx, zoom=Z),
     dict(say=["Imagine.", "Tu fabriques quelque chose,", "mais tu ne décides pas de la manière de le produire.",
               "Et le résultat ne t'appartient pas.", "Ton travail peut finir par te sembler *extérieur* à toi."],
          draw=s_fabrique, zoom=Z),
@@ -878,16 +884,16 @@ SCENES = [
               ("et au *taylorisme*.", "et au taïlorisme."), "Les tâches sont réparties, fragmentées,",
               "parfois répétitives.", "On cherche l'efficacité.",
               "Mais on risque de perdre son autonomie, et le sens de ce qu'on fait."], draw=s_taylor, zoom=Z),
-    dict(say=["Le cours raconte l'histoire d'un artisan.", "Pour fabriquer plusieurs sièges identiques,",
+    dict(say=["Le cours raconte une petite histoire, celle d'un artisan.", "Pour fabriquer plusieurs sièges identiques,",
               "il demande proportionnellement plus cher.", "Pourquoi ?",
               "Parce que la répétition lui retire du plaisir.",
               "L'argent n'est donc pas la seule chose qui compte dans le travail."], draw=s_artisan, zoom=Z),
     # 7. récapitulatif
-    dict(say=["Récapitulons."], draw=s_recap_title, zoom=Z),
+    dict(say=["Notre voyage touche à sa fin. Récapitulons."], draw=s_recap_title, zoom=Z),
     dict(say=["*Aristote* : on travaille pour accéder au loisir.",
-              ("*Kant* : l'effort peut former, et permettre l'accomplissement.", "Kante : l'effort peut former, et permettre l'accomplissement."),
+              ("*Kant* : l'effort peut former, et permettre l'accomplissement.", "Kant : l'effort peut former, et permettre l'accomplissement."),
               ("*Nietzsche* : une activité créatrice peut procurer de la joie.",
-               "Nitché : une activité créatrice peut procurer de la joie."),
+               "Nietzsche : une activité créatrice peut procurer de la joie."),
               "*Marx* : certaines conditions de travail entraînent une dépossession."], draw=s_recap, zoom=Z),
     dict(say=["Alors, travailler moins, est-ce vivre mieux ?", "Travailler moins peut améliorer la vie,",
               "quand le travail est épuisant.", "Mais le travail peut aussi apporter des ressources,",
@@ -904,5 +910,5 @@ SCENES = [
          zoom=Z, pause=Q_PAUSE),
     dict(say=["Parce que le travail peut aussi apporter des ressources,", "de la satisfaction, et de la joie.",
               "Sa qualité et son organisation comptent, pas seulement sa quantité."], draw=s_a3, zoom=Z),
-    dict(say=["Bonne révision !"], draw=s_end, zoom=Z),
+    dict(say=["Et maintenant, à toi de jouer. Bonne révision !"], draw=s_end, zoom=Z),
 ]
