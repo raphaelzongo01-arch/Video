@@ -21,7 +21,7 @@ CX, CY = W / 2, H / 2
 HEX_R = 500.0                      # rayon circonscrit de l'hexagone
 APO = HEX_R * math.cos(math.pi / 6)
 BR = 12.0                          # rayon des billes
-CAP = 1500
+CAP = 1020
 SEED = 7
 rng = np.random.default_rng(SEED)
 
@@ -84,7 +84,7 @@ def target_count(t):
     x = min(t / 26.0, 1.0)
     return 1 + (CAP - 1) * (x ** 2.6)
 
-NEW_COLORS = {2.0: 1, 4.5: 2, 6.5: 3, 8.5: 4, 10.5: 5, 12.0: 6, 13.5: 7, 15.0: 8, 16.5: 9}
+NEW_COLORS = {1.5: 1, 3.0: 2, 4.5: 3, 6.0: 4, 7.5: 5, 9.0: 6, 10.5: 7, 12.0: 8, 13.5: 9}
 events = []          # (temps, couleur) pour l'audio
 
 def step(t, ang, w, lines):
@@ -160,9 +160,23 @@ def step(t, ang, w, lines):
                 imp = np.where(rv < 0, -0.9 * rv, 0.0)
                 np.add.at(vel, i2, -nr2 * imp[:, None])
                 np.add.at(vel, j2, nr2 * imp[:, None])
+    # paroi rigide (après les poussées entre billes) : rien ne sort de l'hexagone
+    for nrm in NORMALS:
+        d = (pos[:, 0] - CX) * nrm[0] + (pos[:, 1] - CY) * nrm[1] - (APO - BR)
+        m = d > 0
+        if m.any():
+            pos[m] -= np.outer(d[m], nrm)
+            vn = vel[m] @ nrm
+            vel[m] -= np.outer(np.maximum(vn, 0) * 1.9, nrm)
     # amortissement + vitesse minimale d'agitation
     sp = np.hypot(vel[:, 0], vel[:, 1])
-    vel *= np.where(sp > 520, 0.985, np.where(sp < 60, 1.02, 0.9995))[:, None]
+    vel *= np.where(sp > 520, 0.985, 0.9995)[:, None]
+    # petite agitation tant que la boîte n'est pas pleine, et vitesse plafonnée
+    slow = sp < 60
+    if slow.any() and n < 700:
+        vel[slow] += rng.normal(0, 25, (slow.sum(), 2))
+    sp = np.maximum(np.hypot(vel[:, 0], vel[:, 1]), 1e-6)
+    vel *= (np.minimum(sp, 650) / sp)[:, None]
     return hits
 
 # --- Rendu -----------------------------------------------------------------
@@ -196,9 +210,12 @@ def gear_path(r, teeth=14):
 GEAR = gear_path(GEAR_R)
 
 def draw(c, t, lines, ang, zoom):
+    if __import__("os").environ.get("NODRAW"): return
     c.clear(skia.ColorBLACK)
     c.save()
-    c.translate(CX, CY); c.scale(zoom, zoom); c.translate(-CX, -CY)
+    k = (zoom - 1) / 1.2                        # 0 → 1 pendant le zoom
+    fx, fy = CX - 170 * k, CY + 230 * k           # on glisse vers un coin bien rempli
+    c.translate(CX, CY); c.scale(zoom, zoom); c.translate(-fx, -fy)
     # paroi
     hp = skia.Path(); hp.addPoly(HEX_PTS, True)
     c.drawPath(hp, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=5,
@@ -289,7 +306,10 @@ def main(out):
                 if len(cand) == 0 and len(pos) < 40:
                     cand = rng.choice(len(pos), min(len(pos), need))
                 if len(cand):
-                    cand = rng.permutation(cand)[:need]
+                    cnt = np.bincount(col, minlength=len(PALETTE)).astype(float)
+                    wgt = 1.0 / np.maximum(cnt[col[cand]], 1) ** 1.6
+                    k = min(need, len(cand))
+                    cand = rng.choice(cand, k, replace=False, p=wgt / wgt.sum())
                     p = pos[cand] * .97 + np.array([CX, CY]) * .03
                     v = rand_dir(len(cand), 330)
                     cool[cand] = 0.35
@@ -298,11 +318,11 @@ def main(out):
                         events.append((ts, int(col[ci]), 0.5 if len(pos) > 300 else 0.8))
         # zoom final
         zt = max(0.0, min(1.0, (t - 29.0) / 3.0))
-        zoom = 1 + 1.6 * (zt * zt * (3 - 2 * zt))
+        zoom = 1 + 1.2 * (zt * zt * (3 - 2 * zt))
         draw(surf.getCanvas(), t, lines, ang, zoom)
         ff.stdin.write(surf.makeImageSnapshot().tobytes())
         if f % 60 == 0:
-            print(f'{t:5.1f}s  billes={len(pos)}', flush=True)
+            print(f'{t:5.1f}s  billes={len(pos)} v={np.hypot(*vel.T).mean():.0f} rmed={np.median(np.hypot(pos[:,0]-CX,pos[:,1]-CY)):.0f}', flush=True)
     ff.stdin.close(); ff.wait()
     make_audio(events, tmpa)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmpv, '-i', tmpa, '-c:v', 'copy',
