@@ -6,3 +6,6 @@ assets/voices/
 # Local secrets written by `elevenlabs onboard`
 /.env.local
 *.wav
+
+feet/node_modules/
+feet/build/
