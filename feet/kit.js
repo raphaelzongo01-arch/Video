@@ -81,7 +81,7 @@ export function P(g,c,o={}){ // o: p,r,s (position, rotation, échelle), e (émi
  const s=o.s??1;M4.compose(V(...(o.p||[0,0,0])),Q.setFromEuler(E.set(...(o.r||[0,0,0]))),Array.isArray(s)?V(...s):V(s,s,s));g.applyMatrix4(M4);return g}
 export const J=(...a)=>mergeGeometries(a.flat(9).filter(Boolean));
 export const mv=(g,o)=>{g=g.clone();const s=o.s??1;M4.compose(V(...(o.p||[0,0,0])),Q.setFromEuler(E.set(...(o.r||[0,0,0]))),Array.isArray(s)?V(...s):V(s,s,s));return g.applyMatrix4(M4)};
-export const box=(w,h,d,r=.1,k=3)=>new RoundedBoxGeometry(w,h,d,k,Math.min(r,w/2.01,h/2.01,d/2.01));
+export const box=(w,h,d,r=.1,k=3)=>r<=.03?new THREE.BoxGeometry(w,h,d):new RoundedBoxGeometry(w,h,d,k,Math.min(r,w/2.01,h/2.01,d/2.01));
 export const sph=(r=1,a=24,b=16)=>new THREE.SphereGeometry(r,a,b);
 export const cyl=(a,b,h,n=20)=>new THREE.CylinderGeometry(a,b,h,n);
 export const cone=(r,h,n=12)=>new THREE.ConeGeometry(r,h,n);
