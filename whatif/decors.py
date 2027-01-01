@@ -4,14 +4,14 @@ from moteur import *
 # ------------------------------------------------------------------ accessoires
 def reveil():
     F = Forme(); y = R(math.pi / 2)
-    F.add(tour([(.14, -.06), (.15, -.045), (.15, .045), (.14, .06)], 24), "#ff4d5e", T(0, 0, .18) @ y, .008)
-    F.add(tour([(.122, 0), (.122, .006)], 24), "#fff6e0", T(0, -.06, .18) @ y, 0, brut=1)
+    F.add(tour([(.14, -.06), (.15, -.045), (.15, .045), (.14, .06)], 48), "#ff4d5e", T(0, 0, .18) @ y, .008)
+    F.add(tour([(.122, 0), (.122, .006)], 48), "#fff6e0", T(0, -.06, .18) @ y, 0, brut=1)
     for k in range(12):
         a = k * math.pi / 6; F.add(rbox(.01, .004, .022, .002, 1), ENCRE, T(.1 * math.sin(a), -.068, .18 + .1 * math.cos(a)) @ R(0, a), 0, False, 1)
     F.add(rbox(.014, .006, .075, .003, 1), ENCRE, T(0, -.072, .21), 0, False, 1); F.add(rbox(.014, .006, .055, .003, 1), ENCRE, T(.022, -.072, .168) @ R(0, 2.1), 0, False, 1)
     F.add(sphere(.012, 8, 6), "#ff4d5e", T(0, -.074, .18), 0, brut=1)
     for x in (-1, 1):
-        v, f = sphere(.075, 18, 12); f = [q for q in f if np.mean([v[i][2] for i in q]) > -.005]
+        v, f = sphere(.075, 30, 20); f = [q for q in f if np.mean([v[i][2] for i in q]) > -.005]
         F.add((v, f), "#ffc933", T(x * .085, 0, .335) @ R(0, x * .5), .007)
         F.add(tube([(x * .07, 0, .07), (x * .11, 0, .015)], .016, 8), "#ffc933", None, .006)
     F.add(tube([(0, 0, .32), (0, 0, .39)], .01, 6), "#8a5a10", None, .005); F.add(sphere(.022, 8, 6), "#8a5a10", T(0, 0, .40), .005)

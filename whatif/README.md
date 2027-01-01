@@ -5,7 +5,7 @@ D'après le tuto *Make VIRAL 3D "What If" Videos With Claude (Like TOI & Miko)* 
 | | Façon 1 : méthode gratuite | Façon 2 : niveau « kit » |
 |---|---|---|
 | Source | les 6 prompts publiés sur https://saidoxai.com/what-if-3d-prompts/ | **refaite maison** : le *What-If Stories Kit* est payant et n'a pas été utilisé. Référence : ses 3 extraits publics |
-| Lieu | la chambre du héros | fête foraine de nuit, foule, reflets, halo lumineux |
+| Lieu | la chambre du héros | fête foraine de nuit, foule, flaques de lumière, halo lumineux |
 | Début | la question « Et si… ? » | en pleine action, puis explication |
 | Plans | 12 | 15 |
 
@@ -16,8 +16,8 @@ uv venv --python 3.13 bl && uv pip install --python bl/bin/python bpy      # Ble
 python bruits.py ; python voix.py                                          # bruitages, voix, chronologie (ElevenLabs, mis en cache)
 bl/bin/python rendu.py facon1 images/ --plans --taille 960x540 --ech 1     # une image par plan
 python planche.py images/ planche.jpg                                      # la planche à relire
-bl/bin/python rendu.py facon1 finales/ --ech 3                             # rendu 1080p, reprend où il s'est arrêté
-python montage.py facon1 finales/ facon1_fr.mp4 --lang fr                  # effets, voix, bruitages (--lang en pour l'anglais)
+bash tout_rendre.sh $PWD/bl/bin/python $PWD/finales facon1 facon2             # rendu 1080p, reprend où il s'est arrêté
+python montage.py facon1 finales/facon1 facon1_fr.mp4 --lang fr                  # effets, voix, bruitages (--lang en pour l'anglais)
 ```
 
 - `scripts.py` : textes FR/EN · `voix.py` : voix et minutage au mot · `bruits.py` : bruitages

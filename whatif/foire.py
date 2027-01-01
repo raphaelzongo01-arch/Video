@@ -2,7 +2,7 @@
 from moteur import *
 
 def pasteque():
-    v, f = sphere(.3, 28, 16); c = []
+    v, f = sphere(.3, 44, 20); c = []
     for q in f:
         m = np.mean([v[i] for i in q], axis=0); a = (math.atan2(m[1], m[0]) / (2 * math.pi) * 9 + .12 * math.sin(m[2] * 24)) % 1; c.append("#1e7a3c" if a < .42 else "#58c94f")
     F = Forme(); F.add((v * np.array([1, 1, 1.06]), f), "#58c94f", None, .012, couls=c); F.add(tube([(0, 0, .31), (.02, 0, .36), (.06, 0, .39)], .014, 6), "#8a5a2a", None, .006); return F.maille("pasteque")
@@ -74,12 +74,22 @@ def foire():
         for s in (-1, 1):
             x, y = s * 3.15, -4.2 + k * 7.5; F.add(tube([(x, y, 0), (x, y, 3.0)], .055, 8), "#3b2160", None, .012); F.add(sphere(.24, 16, 10), "#fff0a8", T(x, y, 3.2), .02, brut=1); F.add(tour([(.15, 0), (.08, .12)], 12), "#3b2160", T(x, y, 3.42), .008)
     deco = objet(F.maille("foire"), "foire", fixe=True)
-    mir = objet(deco.data, "reflet", fixe=True); mir.matrix_world = Matrix((S(1, 1, -1)).tolist()); mir.visible_shadow = False
+    deco.visible_shadow = False  # les ombres du décor fixe coûtent cher et se voient peu
     G = Forme()
     for i in range(-6, 7):  # pavés
         for j in range(-10, 36):
             x, y = i * .95 + (.47 if j % 2 else 0), j * 1.1; c = [(.085, .05, .22), (.10, .06, .26), (.075, .045, .20)][rng.randint(3)]; G.add(rbox(.90, 1.05, .02, .003, 1), c, T(x, y, -.01), 0, False)
-    sol = objet(G.maille("sol", "sol"), "sol", fixe=True)
+    def flaque(x, y, rx, ry, c, z):  # lumière des lampes sur le pavé mouillé, bords en gouttes
+        n = 40; k = [1 + .07 * math.sin(5 * q * 2 * math.pi / n + x) + .05 * math.sin(9 * q * 2 * math.pi / n + y) for q in range(n)]
+        G.add((np.array([(x + rx * k[q] * math.cos(2 * math.pi * q / n), y + ry * k[q] * math.sin(2 * math.pi * q / n), z) for q in range(n)]), [tuple(range(n))]), c, None, 0, False)
+    for k in range(6):
+        for sg in (-1, 1):
+            x, y = sg * 2.95, -4.2 + k * 7.5; flaque(x, y - .3, 1.15, 1.9, (.20, .085, .30), .004); flaque(x, y - .2, .72, 1.25, (.42, .17, .27), .007); flaque(x, y - .1, .36, .66, (.85, .48, .28), .010)
+    for k in range(4):  # reflets des guirlandes : traits de couleur étirés
+        for i in range(1, 20):
+            c = hexa(["#ffe45c", "#ff7aa2", "#7cf5ff", "#ffb35c"][i % 4]); flaque(-4.3 + 8.6 * i / 20, -2.4 + k * 7.8 + .5 * math.sin(i * 2.1), .055, .34 + .12 * math.sin(i * 1.7), tuple(.38 * q + .05 for q in c), .013)
+    flaque(.9, 16, .9, 9, (.20, .11, .24), .003); flaque(1.0, 22, .5, 9, (.36, .22, .26), .005)  # traînée de lune
+    sol = objet(G.maille("sol"), "sol", fixe=True)
     H = Forme(); H.add(rbox(160, 160, .02, .01, 1), "#1a1040", T(0, 50, -14), 0, False, 2)
     for s in (-1, 1): H.add(rbox(60, 160, .02, .005, 1), "#2a1758", T(s * 36.6, 50, -.03), 0, False)
     H.add(rbox(14, 40, .02, .005, 1), "#2a1758", T(0, -32, -.03), 0, False); H.add(rbox(14, 90, .02, .005, 1), "#2a1758", T(0, 85, -.03), 0, False)
