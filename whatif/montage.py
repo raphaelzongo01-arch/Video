@@ -1,6 +1,7 @@
 """Étape 6 : effets 2D (flash, lignes de vitesse, halo lumineux), voix + bruitages, export MP4.
-   python montage.py facon1 DOSSIER sortie.mp4 [--lang fr] [--pas 1] [--muet]"""
-import argparse, glob, importlib, json, os, subprocess, sys
+   python montage.py facon1 DOSSIER sortie.mp4 [--lang fr] [--pas 1]
+   Autre langue sans refaire l'image : --video film_FR.mp4 (copie l'image, ne change que le son ; sortie .mp4 ou .m4a)"""
+import argparse, glob, importlib, json, os, re, subprocess, sys
 import cv2, numpy as np, soundfile as sf
 import voix
 ICI = os.path.dirname(os.path.abspath(__file__)); SR = voix.SR
@@ -43,16 +44,28 @@ def effets(I, p, halo, vign):
     if p.get("noir"): J = J * (1 - p["noir"])
     return (np.clip(J, 0, 1) * 255 + .5).astype(np.uint8)
 
+def volume(wav, cible=-14.0):
+    """Compression douce, puis gain mesuré et limiteur : même volume pour tous les films. Renvoie la chaîne de filtres ffmpeg."""
+    base = "acompressor=threshold=-20dB:ratio=3:attack=4:release=90"; g = 0.0
+    def chaine(g): return f"{base},volume={g:.2f}dB,alimiter=limit=-2dB:level=false:attack=2:release=60:latency=true"
+    for _ in range(4):
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", wav, "-af", chaine(g) + ",ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+        g += cible - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
+    return chaine(g)
+
 def vignette(h, w, f):
     y, x = np.mgrid[-1:1:h * 1j, -1:1:w * 1j]; return (1 - f * np.clip((x * x + y * y) / 2, 0, 1) ** 1.6).astype(np.float32)[..., None]
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("film"); a.add_argument("dossier"); a.add_argument("sortie"); a.add_argument("--lang", default="fr"); a.add_argument("--pas", type=int, default=1); a.add_argument("--crf", default="17"); a = a.parse_args()
-    S = bande_son(a.film, a.lang); wav = a.sortie + ".wav"; sf.write(wav, S, SR)
+    a = argparse.ArgumentParser(); a.add_argument("film"); a.add_argument("dossier"); a.add_argument("sortie"); a.add_argument("--lang", default="fr"); a.add_argument("--pas", type=int, default=1); a.add_argument("--crf", default="17"); a.add_argument("--video"); a = a.parse_args()
+    S = bande_son(a.film, a.lang); wav = a.sortie + ".wav"; sf.write(wav, S, SR); af = volume(wav)
+    if a.video:
+        image = [] if a.sortie.endswith(".m4a") else ["-i", a.video, "-map", "1:v", "-c:v", "copy"]
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, *image, "-map", "0:a", "-af", af, "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", a.sortie], check=True); os.remove(wav); sys.exit(print(a.sortie))
     F = sorted(glob.glob(a.dossier + "/[0-9]*.png")); F = [f for f in F if ".tmp" not in os.path.basename(f)]; h, w = cv2.imread(F[0]).shape[:2]
     halo = {"facon1": .18, "facon2": .95}[a.film]; V = vignette(h, w, {"facon1": .22, "facon2": .45}[a.film])
     P = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}", "-r", str(30 / a.pas), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", a.crf, "-pix_fmt", "yuv420p", "-r", "30",
-                          "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", a.sortie], stdin=subprocess.PIPE)
+                          "-af", af, "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", a.sortie], stdin=subprocess.PIPE)
     from concurrent.futures import ThreadPoolExecutor
     def une(f): return effets(cv2.imread(f), json.load(open(f[:-4] + ".json")), halo, V).tobytes()
     with ThreadPoolExecutor(4) as ex:
