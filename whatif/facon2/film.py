@@ -141,7 +141,7 @@ class Film:
         s.leo.pose(T(x, -.1, .03 * abs(math.sin(a)) * mv) @ R(0, 0, -1.0), cle_expr(t, [(0, {**E["peur"], "rx": -.4}), (tp, {**E["surpris"], "rx": 1}), (tp + .2, {**E["gene"], "rx": 1})]), pied=((-.12, .2 * math.sin(a) * mv, .08 + .08 * max(0, math.cos(a)) * mv), (.12, -.2 * math.sin(a) * mv, .08 + .08 * max(0, -math.cos(a)) * mv)), main=((-.38, -.36, .95), (.38, -.36, .95)), **HAUT2, cou=(0, .07, .94), tete=(0, .05 * math.sin(a), .35 * doux((t - tp) / .15)))
         kk = max(0, 1 - abs(t - tp - .04) / .12); o = .40 * rebond((t - tp) / .3) if t > tp else 0
         s.mar[0].pose(T(1.02 + o * .2, .15 - o * .2, 0) @ R(0, 0, -.35), cle_expr(t, [(0, {**E["blase"], "rx": -.6}), (tp + .08, {**E["fache"], "rx": -.8})]), ecrase=1 - .1 * kk, **s.BRAS)
-        if t > tp: s.mar[1].pose(T(1.1 + o * 2.0, .25, 0) @ R(0, 0, -.45), {**E["fache"], "rx": -.8}, ecrase=elastique((t - tp) / .5 + .1), **s.BRAS)
+        if t > tp: s.mar[1].pose(T(1.1 + o * 2.0, .25, 0) @ R(0, 0, -.45), {**E["fache"], "rx": -.8}, ecrase=1 + .3 * (elastique((t - tp) / .5 + .1) - 1), **s.BRAS)
         for i, (px, y) in enumerate(((-2.0, 1.2), (-1.3, 1.9), (2.1, 1.7), (.2, 2.3))): s.past.pose(T(px, y, .3) @ R(i, i * 2.))
         s.gens(t, [(1, -2.4, 2.8, .4), (4, 2.7, 3.0, -.5)], "surpris", "rien"); s.fx.pop((.75, -.4, 1.2), t, tp, 1.0); return dict(eclair=.35 * max(0, 1 - abs(t - tp) / .08))
     def p11(s, t, u):  # deux fois plus fâchée
@@ -160,7 +160,7 @@ class Film:
     def p13(s, t, u):  # …ne montre jamais la lune
         tp = s.tp["lune"]; s.debut(t, dx=20, dz=58, r=21); camera(mix(V(.42, -1.95, 1.50), V(.47, -1.60, 1.47), doux(u)), (.95, 6, 3.1), 30, secousse=.01 * u, t=t)
         O = CAM["M"][:3, 3]; d = norme(V(20, 165, 58) - O); cible = O + d * 2.25  # point de l'image où se trouve la lune
-        bord = O + norme(V(20 - 14, 165, 58 - 13) - O) * 2.2; loin = bord + V(-.25, 0, -.75); k = doux((t - s.plans[12][0] - .15) / (tp - s.plans[12][0] - .15)); tip = mix(loin, mix(bord, cible, .35), k)
+        bord = O + norme(V(20 - 14, 165, 58 - 13) - O) * 2.2; loin = bord + V(-.12, 0, -.45); k = doux((t - s.plans[12][0] - .15) / (tp - s.plans[12][0] - .15)); tip = mix(loin, mix(bord, cible, .35), k)
         M = T(-.30, .10, 0) @ R(0, 0, math.pi - .25); inv = np.linalg.inv(M); dd = norme(V(.30, .35, .9))
         s.leo.pose(M, E["curieux"], main=(app(inv, tip - dd * .37), None), forme=("index", "molle"), vise=(inv[:3, :3] @ dd, None), paume=(inv[:3, :3] @ V(.6, .8, -.3), None), tete=(-.25, 0, -.1)); s.fx.lueur(tip, t, .09 + .16 * doux((t - tp + .12) / .15))
         s.gens(t, [(1, 2.6, 5.5, math.pi), (4, -2.2, 5.0, math.pi)], "neutre", "ciel")
